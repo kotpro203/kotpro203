@@ -22,7 +22,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Generate snake
-        uses: Platane/snk@v3
+        # SVG-only runs on Node, so Docker Hub pull limits cannot block this step.
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
